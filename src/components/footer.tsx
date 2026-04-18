@@ -7,25 +7,17 @@ const footerLinks = {
     { label: "Pricing", href: "/pricing" },
     { label: "Dashboard", href: "/dashboard" },
   ],
-  Developers: [
-    { label: "Documentation", href: "#" },
-    { label: "API Reference", href: "#" },
-    { label: "SDKs", href: "#" },
-    { label: "Changelog", href: "#" },
-  ],
-  Company: [
-    { label: "About", href: "#" },
-    { label: "Blog", href: "#" },
-    { label: "Careers", href: "#" },
-    { label: "Contact", href: "#" },
-  ],
 };
+
+const socialLinks = [
+  { label: "GitHub", href: "https://github.com/Uniquedex100/frameforge" },
+];
 
 export function Footer() {
   return (
     <footer className="border-t border-border/50 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2">
@@ -63,6 +55,32 @@ export function Footer() {
               </ul>
             </div>
           ))}
+
+          {/* Company / Contact */}
+          <div>
+            <h4 className="text-sm font-semibold mb-4">Company</h4>
+            <ul className="space-y-2.5 text-sm text-muted-foreground">
+              <li>
+                <span className="text-foreground font-medium">CTO:</span> Dinu
+              </li>
+              <li>
+                <span className="text-foreground font-medium">Team size:</span> 3
+              </li>
+              <li>
+                <span className="text-foreground font-medium">Contact:</span>{" "}
+                <a href="tel:+919456697798" className="hover:text-foreground transition-colors">
+                  +91 94566 97798
+                </a>
+              </li>
+              <li className="leading-relaxed">
+                <span className="text-foreground font-medium">Address:</span>
+                <br />
+                Vindhyachal Hostel, IIT Delhi,
+                <br />
+                Hauz Khas, New Delhi 110016
+              </li>
+            </ul>
+          </div>
         </div>
 
         {/* Bottom bar */}
@@ -71,13 +89,15 @@ export function Footer() {
             &copy; {new Date().getFullYear()} FrameForge. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            {["Twitter", "GitHub", "Discord"].map((social) => (
+            {socialLinks.map((social) => (
               <Link
-                key={social}
-                href="#"
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
-                {social}
+                {social.label}
               </Link>
             ))}
           </div>
